@@ -1,15 +1,19 @@
-// DOM elements
+// commonverbgame.js
+// This file contains the game logic. At game over, it checks the current high score from the server
+// and updates it if the final score is higher. It displays the high score in a header element,
+// reads the question aloud in French (at a slower rate), and allows answering by clicking or speaking.
+// Correct answers highlight green; incorrect answers highlight red.
+
 const questionElement = document.getElementById('question');
 const choices = Array.from(document.getElementsByClassName('choice-text'));
 const progressText = document.getElementById('progressText');
 const scoreText = document.getElementById('score');
+const highScoreText = document.getElementById('highscore'); // Element for displaying high score
 const progressBarFull = document.getElementById('progressBarFull');
 const gameOverScreen = document.getElementById('game-over');
 const finalScoreText = document.getElementById('final-score');
 const restartButton = document.getElementById('restart-btn');
-const commonVerbsProgressBar = document.getElementById('commonVerbsProgressBar'); // For the common verbs progress bar
 
-// Game variables
 let verbData = {};
 let currentQuestion = {};
 let acceptingAnswers = false;
@@ -18,7 +22,19 @@ let questionCounter = 0;
 const MAX_QUESTIONS = 10;
 const CORRECT_BONUS = 10;
 let availableQuestions = [];
-let answeredQuestions = new Set(); // To track answered questions
+let recognition; // Global speech recognition instance
+
+// Function to fetch and update the high score display from the server
+const fetchHighScore = async () => {
+    try {
+        const response = await fetch('http://localhost:5050/record');
+        const data = await response.json();
+        highScoreText.innerText = data.score;
+    } catch (error) {
+        console.error('Error fetching high score:', error);
+        highScoreText.innerText = 0;
+    }
+};
 
 // Fetch verb data and start the game immediately
 fetch('FrenchVerbs.json')
@@ -34,11 +50,14 @@ fetch('FrenchVerbs.json')
 // Start the game
 const startGame = () => {
     gameOverScreen.style.display = 'none';
+    document.getElementById('game').style.display = 'flex';
     questionCounter = 0;
     score = 0;
     scoreText.innerText = score;
     availableQuestions = generateQuestions();
     getNewQuestion();
+    // Fetch high score to update header
+    fetchHighScore();
 };
 
 // Generate 10 random questions
@@ -55,14 +74,11 @@ const generateQuestions = () => {
         let conjugation = extractConjugation(verb, tense, person);
 
         if (conjugation) {
-            const questionKey = `${verb}-${tense}-${person}`; // Unique key for the question
-            if (!answeredQuestions.has(questionKey)) {
-                questions.push({
-                    question: `Conjuger le verbe ${verb} à la ${person} au ${tense} :`,
-                    answer: conjugation,
-                    verb, tense, person, questionKey
-                });
-            }
+            questions.push({
+                question: `Conjuguer le verbe ${verb} à la ${person} au ${tense} :`,
+                answer: conjugation,
+                verb, tense, person
+            });
         }
     }
     return questions;
@@ -77,11 +93,45 @@ const extractConjugation = (verb, tense, person) => {
     return data;
 };
 
-// Function to speak the question in French
-const speakQuestion = (question) => {
-    const utterance = new SpeechSynthesisUtterance(question);
+// Handle answer selection, called by click or speech recognition
+const handleAnswer = (isCorrect) => {
+    if (isCorrect) {
+        incrementScore(CORRECT_BONUS);
+    }
+    // Stop any ongoing speech recognition
+    if (recognition) {
+        recognition.abort();
+    }
+    setTimeout(() => {
+        getNewQuestion();
+    }, 1000);
+};
+
+// Get a new question, update HUD, read it aloud, and start speech recognition for answer input
+const getNewQuestion = () => {
+    // Cancel any queued speech to prevent repeating the question
+    window.speechSynthesis.cancel();
+    
+    // Abort any previous speech recognition
+    if (recognition) {
+        recognition.abort();
+    }
+
+    if (availableQuestions.length === 0 || questionCounter >= MAX_QUESTIONS) {
+        return endGame();
+    }
+    questionCounter++;
+    progressText.innerText = `Question ${questionCounter}/${MAX_QUESTIONS}`;
+    progressBarFull.style.width = `${(questionCounter / MAX_QUESTIONS) * 100}%`;
+
+    const questionIndex = Math.floor(Math.random() * availableQuestions.length);
+    currentQuestion = availableQuestions.splice(questionIndex, 1)[0];
+    questionElement.innerText = currentQuestion.question;
+    
+    // Use the Web Speech API to speak out the question in French at a slower rate
+    const utterance = new SpeechSynthesisUtterance(currentQuestion.question);
     utterance.lang = 'fr-FR';
-    utterance.rate = 0.8; // Adjust this value for a slower speaking rate
+    utterance.rate = 0.4; // Slower speaking rate
 
     const setFrenchVoice = () => {
         const voices = window.speechSynthesis.getVoices();
@@ -97,23 +147,6 @@ const speakQuestion = (question) => {
     } else {
         setFrenchVoice();
     }
-};
-
-// Get a new question
-const getNewQuestion = () => {
-    if (availableQuestions.length === 0 || questionCounter >= MAX_QUESTIONS) {
-        return endGame();
-    }
-    questionCounter++;
-    progressText.innerText = `Question ${questionCounter}/${MAX_QUESTIONS}`;
-    progressBarFull.style.width = `${(questionCounter / MAX_QUESTIONS) * 100}%`;
-
-    const questionIndex = Math.floor(Math.random() * availableQuestions.length);
-    currentQuestion = availableQuestions.splice(questionIndex, 1)[0];
-    questionElement.innerText = currentQuestion.question;
-
-    // Speak the question in French
-    speakQuestion(currentQuestion.question);
 
     const correctAnswer = currentQuestion.answer;
     const distractors = generateDistractors(currentQuestion);
@@ -125,6 +158,72 @@ const getNewQuestion = () => {
     });
 
     acceptingAnswers = true;
+
+    // Start speech recognition for answer input
+    if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.lang = 'fr-FR';
+        recognition.continuous = true;      // Keep listening until we abort
+        recognition.interimResults = true;    // Allow interim results
+
+        recognition.onstart = () => {
+            console.log("Speech recognition started.");
+        };
+
+        recognition.onresult = (event) => {
+            let interimTranscript = "";
+            let finalTranscript = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript;
+                } else {
+                    interimTranscript += event.results[i][0].transcript;
+                }
+            }
+            console.log("Interim transcript:", interimTranscript);
+            console.log("Final transcript:", finalTranscript);
+
+            // Process only if we have a final transcript
+            if (finalTranscript.trim().length > 0) {
+                finalTranscript = finalTranscript.trim().toLowerCase();
+                console.log("Processed final recognized speech:", finalTranscript);
+                const isCorrect = finalTranscript === correctAnswer.toLowerCase();
+                
+                // Find the choice element that matches the spoken answer
+                const matchingChoice = choices.find(choice => choice.innerText.trim().toLowerCase() === finalTranscript);
+                if (matchingChoice) {
+                    matchingChoice.parentElement.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    setTimeout(() => {
+                        matchingChoice.parentElement.classList.remove(isCorrect ? 'correct' : 'incorrect');
+                    }, 1000);
+                } else if (isCorrect) {
+                    // Highlight the correct answer if no direct match found
+                    const correctChoice = choices.find(choice => choice.innerText.trim().toLowerCase() === correctAnswer.toLowerCase());
+                    if (correctChoice) {
+                        correctChoice.parentElement.classList.add('correct');
+                        setTimeout(() => {
+                            correctChoice.parentElement.classList.remove('correct');
+                        }, 1000);
+                    }
+                }
+                recognition.abort(); // Stop recognition after processing final result
+                handleAnswer(isCorrect);
+            }
+        };
+
+        recognition.onerror = (event) => {
+            console.error("Speech recognition error:", event.error);
+        };
+
+        recognition.onend = () => {
+            console.log("Speech recognition ended.");
+        };
+
+        recognition.start();
+    } else {
+        console.log("Speech recognition not supported in this browser.");
+    }
 };
 
 // Generate distractors
@@ -137,24 +236,22 @@ const generateDistractors = (question) => {
         .slice(0, 3);
 };
 
-// Handle answer selection
+// Handle answer selection by click (with highlighting)
 choices.forEach(choice => {
     choice.addEventListener('click', e => {
         if (!acceptingAnswers) return;
         acceptingAnswers = false;
+        if (recognition) {
+            recognition.abort();
+        }
         const selectedChoice = e.target;
         const selectedAnswer = selectedChoice.innerText;
         const isCorrect = selectedAnswer === currentQuestion.answer;
-
+        // Highlight the container in green (correct) or red (incorrect)
         selectedChoice.parentElement.classList.add(isCorrect ? 'correct' : 'incorrect');
-        if (isCorrect) {
-            incrementScore(CORRECT_BONUS);
-            answeredQuestions.add(currentQuestion.questionKey); // Mark the question as answered
-        }
-
+        handleAnswer(isCorrect);
         setTimeout(() => {
             selectedChoice.parentElement.classList.remove(isCorrect ? 'correct' : 'incorrect');
-            getNewQuestion();
         }, 1000);
     });
 });
@@ -165,17 +262,38 @@ const incrementScore = num => {
     scoreText.innerText = score;
 };
 
-// End the game
-const endGame = () => {
+// End the game and check/update the high score in the database
+const endGame = async () => {
     document.getElementById('game').style.display = 'none';
     gameOverScreen.style.display = 'block';
     finalScoreText.innerText = score;
 
-    // Update the progress bar based on the total questions answered correctly
-    const progressPercentage = (answeredQuestions.size / MAX_QUESTIONS) * 100;
-    commonVerbsProgressBar.style.width = `${progressPercentage}%`;
-    commonVerbsProgressBar.style.background = `linear-gradient(to right, red, yellow, green)`; // Gradient from red to green
+    try {
+        const response = await fetch('http://localhost:5050/record');
+        const data = await response.json();
+        const currentHighScore = data.score;
+        const recordId = data.id;
+
+        if (score > currentHighScore) {
+            if (recordId) {
+                await fetch(`http://localhost:5050/record/${recordId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ score })
+                });
+            } else {
+                await fetch('http://localhost:5050/record', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ score })
+                });
+            }
+        }
+        fetchHighScore();
+    } catch (error) {
+        console.error('Error updating high score:', error);
+    }
 };
 
-// Restart the game
+// Restart the game when the restart button is clicked
 restartButton.addEventListener('click', startGame);
