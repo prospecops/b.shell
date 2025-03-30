@@ -16,7 +16,6 @@ h1 {
     font-size: 5.4rem;
     color: #FFF;
     margin-bottom: 5rem;
-
 }
 
 h2 {
@@ -107,53 +106,39 @@ h2 {
     transform: none;
 }
 
-#praclist-btn {
-    background: linear-gradient(90deg, rgb(221, 160, 221) 0%, rgb(221, 160, 221) 100%);
-}
-
-#praclist-btn:hover{
-    box-shadow: 0 0.4rem 1.4rem 0 rgba (255, 255, 0, 0.5)
-}
-
-
-
-/* End Page CSS*/
-.end-form-container {
-    width: 100%;
+.progress-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 30rem;
+    width: 15rem;
+    margin-left: 2rem;
 }
 
-input {
-    margin-bottom: lrem;
-    width: 20rem;
-    padding: 1.5rem;
+.progress-text {
     font-size: 1.8rem;
-    border: none;
-    box-shadow: 0 0.1rem 1.4rem 0 rgba(86, 185, 235, 0.5);
+    color: white;
+    margin-bottom: 0.5rem;
 }
 
-input::placeholder {
-    color: #aaa;
-}
-
-#username {
-    margin-bottom: 3rem;
+.progress-bar {
     width: 100%;
-    outline: none;
+    height: 0.5rem; /* Half the height of the buttons */
+    background-color: #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 0.5rem;
 }
 
-#end-text {
-    font-size: 2.4rem;
-    color: #FFF;
-    text-align: center;
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to right, red, yellow, green);
+    transition: width 0.5s ease-in-out;
 }
 
-.fa-home{
-    margin-left: lrem;
-    font-size: 2rem;
-    color: rgb(28, 26, 26);
-    
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
 }

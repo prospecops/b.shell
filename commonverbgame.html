@@ -43,7 +43,6 @@
         <div id="game-over" class="justify-center flex-column" style="display: none;">
             <h1>Game Over!</h1>
             <p>Your final score: <span id="final-score">0</span></p>
-            <button id="restart-btn">Play Again</button>
             <a href="index.html" class="btn">Back to Menu</a>
         </div>
     </div>
@@ -52,6 +51,22 @@
         document.addEventListener("DOMContentLoaded", () => {
             startGame();
         });
+
+        // Save progress in localStorage when game ends
+        const endGame = () => {
+            // Calculate correct conjugations out of total
+            const correctConjugations = answeredQuestions.size;  // Get the number of correct questions answered
+            const totalConjugations = 23 * 4 * 6;  // Assuming 23 verbs, 4 tenses, and 6 persons per tense
+            const progress = `${correctConjugations}/${totalConjugations}`;
+
+            // Store progress in localStorage
+            localStorage.setItem("commonVerbsProgress", progress);
+
+            // Update the progress bar on the game-over screen
+            const progressBar = document.getElementById("commonVerbsProgressBar");
+            const percentage = (correctConjugations / totalConjugations) * 100;
+            progressBar.style.width = `${percentage}%`;
+        };
     </script>
 </body>
 </html>

@@ -7,6 +7,7 @@ const progressBarFull = document.getElementById('progressBarFull');
 const gameOverScreen = document.getElementById('game-over');
 const finalScoreText = document.getElementById('final-score');
 const restartButton = document.getElementById('restart-btn');
+const commonVerbsProgressBar = document.getElementById('commonVerbsProgressBar'); // For the common verbs progress bar
 
 // Game variables
 let verbData = {};
@@ -17,6 +18,7 @@ let questionCounter = 0;
 const MAX_QUESTIONS = 10;
 const CORRECT_BONUS = 10;
 let availableQuestions = [];
+let answeredQuestions = new Set(); // To track answered questions
 
 // Fetch verb data and start the game immediately
 fetch('FrenchVerbs.json')
@@ -53,11 +55,14 @@ const generateQuestions = () => {
         let conjugation = extractConjugation(verb, tense, person);
 
         if (conjugation) {
-            questions.push({
-                question: `Conjuger le verbe ${verb} à la ${person} au ${tense} :`,
-                answer: conjugation,
-                verb, tense, person
-            });
+            const questionKey = `${verb}-${tense}-${person}`; // Unique key for the question
+            if (!answeredQuestions.has(questionKey)) {
+                questions.push({
+                    question: `Conjuger le verbe ${verb} à la ${person} au ${tense} :`,
+                    answer: conjugation,
+                    verb, tense, person, questionKey
+                });
+            }
         }
     }
     return questions;
@@ -117,7 +122,10 @@ choices.forEach(choice => {
         const isCorrect = selectedAnswer === currentQuestion.answer;
 
         selectedChoice.parentElement.classList.add(isCorrect ? 'correct' : 'incorrect');
-        if (isCorrect) incrementScore(CORRECT_BONUS);
+        if (isCorrect) {
+            incrementScore(CORRECT_BONUS);
+            answeredQuestions.add(currentQuestion.questionKey); // Mark the question as answered
+        }
 
         setTimeout(() => {
             selectedChoice.parentElement.classList.remove(isCorrect ? 'correct' : 'incorrect');
@@ -137,6 +145,11 @@ const endGame = () => {
     document.getElementById('game').style.display = 'none';
     gameOverScreen.style.display = 'block';
     finalScoreText.innerText = score;
+
+    // Update the progress bar based on the total questions answered correctly
+    const progressPercentage = (answeredQuestions.size / MAX_QUESTIONS) * 100;
+    commonVerbsProgressBar.style.width = `${progressPercentage}%`;
+    commonVerbsProgressBar.style.background = `linear-gradient(to right, red, yellow, green)`; // Gradient from red to green
 };
 
 // Restart the game

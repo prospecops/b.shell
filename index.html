@@ -4,16 +4,53 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>b.shell</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="container">
-        <div id="home" class="flex-column flex-center">
-            <h1>b.shell</h1>
-            <a href="/commonverbgame.html" class="btn">Common Verbs</a>
-            <a href="/uncommonverbs.html" id="u-btn"
-            class="u-btn">Uncommon Verbs</a>
+      <div id="home" class="flex-column flex-center">
+        <h1>b.shell</h1>
+        <div class="flex-row align-items-center">
+          <a href="/commonverbgame.html" class="btn">
+            Common Verbs
+          </a>
+          <div class="progress-container">
+            <span id="commonVerbsProgressText" class="progress-text">0/0</span>
+            <div class="progress-bar">
+              <div id="commonVerbsProgressBar" class="progress-fill"></div>
+            </div>
+          </div>
         </div>
+        <div class="flex-row align-items-center">
+          <a href="/uncommonverbs.html" id="u-btn" class="u-btn">
+            Uncommon Verbs
+          </a>
+          <div class="progress-container">
+            <span class="progress-text">0/0</span>
+            <div class="progress-bar">
+              <div
+                id="uncommonVerbsProgressBar"
+                class="progress-fill"
+                style="background: gray;"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <script>
+      window.addEventListener("load", function () {
+        const progress = localStorage.getItem("commonVerbsProgress");
+        if (progress) {
+          const [correct, total] = progress.split('/');
+          const progressText = document.getElementById("commonVerbsProgressText");
+          const progressBar = document.getElementById("commonVerbsProgressBar");
+          progressText.innerText = `${correct}/${total}`;
+          const percentage = (correct / total) * 100;
+          progressBar.style.width = `${percentage}%`;
+        }
+      });
+    </script>
   </body>
 </html>
