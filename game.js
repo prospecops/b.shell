@@ -12,49 +12,50 @@ let availableQuestions = []
 
 let questions = [
     {
-        question: "Conjugate the verb 'Avoir' in 'Passé Composé' and'3ieme personne plural (f.)",
-        choice1: 'elles ont eu',
-        choice2: 'elles sont eues',
-        choice3: 'elles est eu',
-        choice4: 'elles eu',
+        question: "Conjugate the verb 'Avoir' in 'Passé Composé' & '3ième personne pluriel' ",
+        choice1: 'elles sont mortes',
+        choice2: 'elles ont mortes',
+        choice3: 'elles sont mort',
+        choice4: 'elles ont mort',
         answer: 1,
     },
 
     {
-        question: "Question",
-        choice1: '1',
-        choice2: '2',
-        choice3: '3',
-        choice4: '4',
-        answer: 1,
+        question: "Conjugate the verb 'Savoir' in 'Subjonctif Présent' & '2ième personne pluriel' ",
+        choice1: 'vous saviez',
+        choice2: 'vous sachiez',
+        choice3: 'vous sauriez',
+        choice4: 'vous aviez su',
+        answer: 2,
     },
 
     {
-        question: "Question",
-        choice1: '1',
-        choice2: '2',
-        choice3: '3',
-        choice4: '4',
-        answer: 1,
+        question: "Conjugate the verb 'Commencer' in 'Imparfait' & '1ième personne pluriel' ",
+        choice1: 'nous commencons',
+        choice2: 'nous commençons',
+        choice3: 'nous commençions',
+        choice4: 'nous commencions',
+        answer: 4,
     },
 
     {
-        question: "Question",
-        choice1: '1',
-        choice2: '2',
-        choice3: '3',
-        choice4: '4',
-        answer: 1,
+        question: "Conjugate the verb 'Vouloir' in 'Contionnel Passé' & '2ième personne singulier' ",
+        choice1: 'tu voudrais',
+        choice2: 'tu aurais voulu',
+        choice3: 'tu veuilles',
+        choice4: 'tu avais voulu',
+        answer: 2,
     },
 
     {
-        question: "Question",
-        choice1: '1',
-        choice2: '2',
-        choice3: '3',
-        choice4: '4',
-        answer: 1,
+        question: "Conjugate the verb 'Manger' in 'Future Simple' & '3ième personne singulier' ",
+        choice1: 'il mangerez',
+        choice2: 'il mangerai',
+        choice3: 'il mangera',
+        choice4: 'il mangerons',
+        answer: 3,
     },
+
 
 ]
 
@@ -122,7 +123,7 @@ choices.forEach(choice => {
 
 incrementScore = num => {
     score +=num
-    ScoreText.innerText = score
+    scoreText.innerText = score
 }
 
 startGame()
