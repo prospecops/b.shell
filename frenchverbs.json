@@ -1,7 +1,7 @@
 {
   "Avoir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "j'ai",
           "2e personne du singulier": "tu as",
@@ -22,7 +22,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai eu",
@@ -44,7 +44,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'avais",
           "2e personne du singulier": "tu avais",
@@ -65,7 +65,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "j'aurai",
           "2e personne du singulier": "tu auras",
@@ -90,7 +90,7 @@
   ],
   "Être": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je suis",
           "2e personne du singulier": "tu es",
@@ -111,7 +111,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai été",
@@ -133,7 +133,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'étais",
           "2e personne du singulier": "tu étais",
@@ -154,7 +154,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je serai",
           "2e personne du singulier": "tu seras",
@@ -179,7 +179,7 @@
   ],
   "Aller": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je vais",
           "2e personne du singulier": "tu vas",
@@ -200,7 +200,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "être",
           "1e personne du singulier": [
@@ -247,7 +247,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'allais",
           "2e personne du singulier": "tu allais",
@@ -268,7 +268,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "j'irai",
           "2e personne du singulier": "tu iras",
@@ -293,7 +293,7 @@
   ],
   "Manger": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je mange",
           "2e personne du singulier": "tu manges",
@@ -314,7 +314,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai mangé",
@@ -336,7 +336,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je mangeais",
           "2e personne du singulier": "tu mangeais",
@@ -357,7 +357,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je mangerai",
           "2e personne du singulier": "tu mangeras",
@@ -382,7 +382,7 @@
   ],
   "Boire": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je bois",
           "2e personne du singulier": "tu bois",
@@ -403,7 +403,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai bu",
@@ -425,7 +425,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je buvais",
           "2e personne du singulier": "tu buvais",
@@ -446,7 +446,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je boirai",
           "2e personne du singulier": "tu boiras",
@@ -471,7 +471,7 @@
   ],
   "Sortir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je sors",
           "2e personne du singulier": "tu sors",
@@ -492,7 +492,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "être",
           "1e personne du singulier": [
@@ -539,7 +539,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je sortais",
           "2e personne du singulier": "tu sortais",
@@ -560,7 +560,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je sortirai",
           "2e personne du singulier": "tu sortiras",
@@ -585,7 +585,7 @@
   ],
   "Venir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je viens",
           "2e personne du singulier": "tu viens",
@@ -606,7 +606,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "être",
           "1e personne du singulier": [
@@ -653,7 +653,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je venais",
           "2e personne du singulier": "tu venais",
@@ -674,7 +674,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je viendrai",
           "2e personne du singulier": "tu viendras",
@@ -699,7 +699,7 @@
   ],
   "Arriver": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "j'arrive",
           "2e personne du singulier": "tu arrives",
@@ -720,7 +720,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "être",
           "1e personne du singulier": [
@@ -767,7 +767,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'arrivais",
           "2e personne du singulier": "tu arrivais",
@@ -788,7 +788,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "j'arriverai",
           "2e personne du singulier": "tu arriveras",
@@ -813,7 +813,7 @@
   ],
   "Écrire": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "j'écris",
           "2e personne du singulier": "tu écris",
@@ -834,7 +834,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai écrit",
@@ -856,7 +856,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'écrivais",
           "2e personne du singulier": "tu écrivais",
@@ -877,7 +877,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "j'écrirai",
           "2e personne du singulier": "tu écriras",
@@ -902,7 +902,7 @@
   ],
   "Croire": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je crois",
           "2e personne du singulier": "tu crois",
@@ -923,7 +923,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai cru",
@@ -945,7 +945,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je croyais",
           "2e personne du singulier": "tu croyais",
@@ -966,7 +966,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je croirai",
           "2e personne du singulier": "tu croiras",
@@ -991,7 +991,7 @@
   ],
   "Faire": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je fais",
           "2e personne du singulier": "tu fais",
@@ -1012,7 +1012,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai fait",
@@ -1034,7 +1034,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je faisais",
           "2e personne du singulier": "tu faisais",
@@ -1055,7 +1055,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je ferai",
           "2e personne du singulier": "tu feras",
@@ -1080,7 +1080,7 @@
   ],
   "Savoir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je sais",
           "2e personne du singulier": "tu sais",
@@ -1101,7 +1101,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai su",
@@ -1123,7 +1123,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je savais",
           "2e personne du singulier": "tu savais",
@@ -1144,7 +1144,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je saurai",
           "2e personne du singulier": "tu sauras",
@@ -1169,7 +1169,7 @@
   ],
   "Jouer": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je joue",
           "2e personne du singulier": "tu joues",
@@ -1190,7 +1190,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai joué",
@@ -1212,7 +1212,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je jouais",
           "2e personne du singulier": "tu jouais",
@@ -1233,7 +1233,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je jouerai",
           "2e personne du singulier": "tu joueras",
@@ -1258,7 +1258,7 @@
   ],
   "Finir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je finis",
           "2e personne du singulier": "tu finis",
@@ -1279,7 +1279,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai fini",
@@ -1301,7 +1301,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je finissais",
           "2e personne du singulier": "tu finissais",
@@ -1322,7 +1322,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je finirai",
           "2e personne du singulier": "tu finiras",
@@ -1347,7 +1347,7 @@
   ],
   "Aimer": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "j'aime",
           "2e personne du singulier": "tu aimes",
@@ -1368,7 +1368,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai aimé",
@@ -1390,7 +1390,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'aimais",
           "2e personne du singulier": "tu aimais",
@@ -1411,7 +1411,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "j'aimerai",
           "2e personne du singulier": "tu aimeras",
@@ -1436,7 +1436,7 @@
   ],
   "Dormir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je dors",
           "2e personne du singulier": "tu dors",
@@ -1457,7 +1457,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai dormi",
@@ -1479,7 +1479,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je dormais",
           "2e personne du singulier": "tu dormais",
@@ -1500,7 +1500,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je dormirai",
           "2e personne du singulier": "tu dormiras",
@@ -1525,7 +1525,7 @@
   ],
   "Vouloir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je veux",
           "2e personne du singulier": "tu veux",
@@ -1546,7 +1546,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai voulu",
@@ -1568,7 +1568,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je voulais",
           "2e personne du singulier": "tu voulais",
@@ -1589,7 +1589,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je voudrai",
           "2e personne du singulier": "tu voudras",
@@ -1614,7 +1614,7 @@
   ],
   "Voir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je vois",
           "2e personne du singulier": "tu vois",
@@ -1635,7 +1635,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai vu",
@@ -1657,7 +1657,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je voyais",
           "2e personne du singulier": "tu voyais",
@@ -1678,7 +1678,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je verrai",
           "2e personne du singulier": "tu verras",
@@ -1703,7 +1703,7 @@
   ],
   "Pouvoir": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je peux",
           "2e personne du singulier": "tu peux",
@@ -1724,7 +1724,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai pu",
@@ -1746,7 +1746,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je pouvais",
           "2e personne du singulier": "tu pouvais",
@@ -1767,7 +1767,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je pourrai",
           "2e personne du singulier": "tu pourras",
@@ -1792,7 +1792,7 @@
   ],
   "Trouver": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je trouve",
           "2e personne du singulier": "tu trouves",
@@ -1813,7 +1813,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai trouvé",
@@ -1835,7 +1835,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je trouvais",
           "2e personne du singulier": "tu trouvais",
@@ -1856,7 +1856,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je trouverai",
           "2e personne du singulier": "tu trouveras",
@@ -1879,9 +1879,9 @@
       ]
     }
   ],
-  "Passer": [
+  "passer": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je passe",
           "2e personne du singulier": "tu passes",
@@ -1902,7 +1902,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai passé",
@@ -1924,7 +1924,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je passais",
           "2e personne du singulier": "tu passais",
@@ -1945,7 +1945,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je passerai",
           "2e personne du singulier": "tu passeras",
@@ -1970,7 +1970,7 @@
   ],
   "Parler": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "je parle",
           "2e personne du singulier": "tu parles",
@@ -1991,7 +1991,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai parlé",
@@ -2013,7 +2013,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "je parlais",
           "2e personne du singulier": "tu parlais",
@@ -2034,7 +2034,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "je parlerai",
           "2e personne du singulier": "tu parleras",
@@ -2059,7 +2059,7 @@
   ],
   "Entendre": [
     {
-      "Présent": [
+      "présent": [
         {
           "1e personne du singulier": "j'entends",
           "2e personne du singulier": "tu entends",
@@ -2080,7 +2080,7 @@
           ]
         }
       ],
-      "Passé Composé": [
+      "passé composé": [
         {
           "Auxiliary": "avoir",
           "1e personne du singulier": "j'ai entendu",
@@ -2102,7 +2102,7 @@
           ]
         }
       ],
-      "Imparfait": [
+      "imparfait": [
         {
           "1e personne du singulier": "j'entendais",
           "2e personne du singulier": "tu entendais",
@@ -2123,7 +2123,7 @@
           ]
         }
       ],
-      "Futur Simple": [
+      "futur simple": [
         {
           "1e personne du singulier": "j'entendrai",
           "2e personne du singulier": "tu entendras",

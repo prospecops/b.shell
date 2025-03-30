@@ -43,7 +43,7 @@ const startGame = () => {
 const generateQuestions = () => {
     let questions = [];
     const verbs = Object.keys(verbData);
-    const tenses = ["Présent", "Passé Composé", "Imparfait", "Futur Simple"];
+    const tenses = ["présent", "passé composé", "imparfait", "futur simple"];
     const persons = ["1e personne du singulier", "2e personne du singulier", "3e personne du singulier", "1e personne du pluriel", "2e personne du pluriel", "3e personne du pluriel"];
 
     while (questions.length < MAX_QUESTIONS) {
@@ -54,7 +54,7 @@ const generateQuestions = () => {
 
         if (conjugation) {
             questions.push({
-                question: `Conjuger ${verb} à la ${person} du ${tense} :`,
+                question: `Conjuger le verbe ${verb} à la ${person} au ${tense} :`,
                 answer: conjugation,
                 verb, tense, person
             });
@@ -99,7 +99,7 @@ const getNewQuestion = () => {
 
 // Generate distractors
 const generateDistractors = (question) => {
-    const tenses = ["Présent", "Passé Composé", "Imparfait", "Futur Simple"];
+    const tenses = ["présent", "passé composé", "imparfait", "futur simple"];
     return tenses
         .filter(t => t !== question.tense)
         .map(t => extractConjugation(question.verb, t, question.person))
