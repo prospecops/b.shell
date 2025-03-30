@@ -77,6 +77,28 @@ const extractConjugation = (verb, tense, person) => {
     return data;
 };
 
+// Function to speak the question in French
+const speakQuestion = (question) => {
+    const utterance = new SpeechSynthesisUtterance(question);
+    utterance.lang = 'fr-FR';
+    utterance.rate = 0.8; // Adjust this value for a slower speaking rate
+
+    const setFrenchVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        const frenchVoice = voices.find(voice => voice.lang.toLowerCase().startsWith('fr'));
+        if (frenchVoice) {
+            utterance.voice = frenchVoice;
+        }
+        window.speechSynthesis.speak(utterance);
+    };
+
+    if (window.speechSynthesis.getVoices().length === 0) {
+        window.speechSynthesis.addEventListener('voiceschanged', setFrenchVoice, { once: true });
+    } else {
+        setFrenchVoice();
+    }
+};
+
 // Get a new question
 const getNewQuestion = () => {
     if (availableQuestions.length === 0 || questionCounter >= MAX_QUESTIONS) {
@@ -89,6 +111,9 @@ const getNewQuestion = () => {
     const questionIndex = Math.floor(Math.random() * availableQuestions.length);
     currentQuestion = availableQuestions.splice(questionIndex, 1)[0];
     questionElement.innerText = currentQuestion.question;
+
+    // Speak the question in French
+    speakQuestion(currentQuestion.question);
 
     const correctAnswer = currentQuestion.answer;
     const distractors = generateDistractors(currentQuestion);
