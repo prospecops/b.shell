@@ -12,7 +12,7 @@ let availableQuestions = []
 
 let questions = [
     {
-        question: "Conjugate the verb 'Avoir' in 'Passé Composé' & '3ième personne pluriel' ",
+        question: "Conjugate the verb 'Mourir' in 'Passé Composé' & '3ième personne pluriel' ",
         choice1: 'elles sont mortes',
         choice2: 'elles ont mortes',
         choice3: 'elles sont mort',
